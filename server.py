@@ -1,5 +1,6 @@
 from mcp.server import MCPServer
 
+
 # mcp server object
 mcp = MCPServer("hello-mcp")
 
@@ -74,6 +75,27 @@ def modulus(a: int, b: int) -> int:
     """
     return a % b
 
+
+@mcp.resource("calc://constants")
+def constants() -> str:
+    return (
+        "pi = 3.14\n"
+        "1 inch = 2.54 cm\n"
+        "1 foot = 12 inches\n"
+        "e = 2.71\n"
+    )
+
+@mcp.resource("calc://table/{number}")
+def table(number: int) -> str:
+    """Generate a multiplication table for a given number.
+
+    Args:
+        number (int): The number for which to generate the table.
+
+    Returns:
+        str: Multiplication table for the given number.
+    """
+    return "\n". join(f"{number} * {i} = {number * i}" for i in range (1, 11))
 
 if __name__ == "__main__":
     mcp.run(transport="stdio")
